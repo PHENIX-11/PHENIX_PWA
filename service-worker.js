@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "phenix-pwa-";
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const BASE = new URL(self.registration.scope);
 const INDEX_URL = new URL("index.html", BASE).href;

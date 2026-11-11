@@ -12,3 +12,26 @@ Behavior:
 - Navigation is cache-first when a cached page exists, while a fresh copy is updated in the background.
 
 Notes: First-visit performance still depends on connection speed and downloading the large HTML document. Browser storage can be cleared/evicted, and cache readiness cannot be guaranteed on every device.
+
+
+Integration update (2026-11-11)
+- Added an Employee link to the fixed bottom navigation.
+- The link opens the official PHENIX Employee Portal in a new tab.
+- Updated the bottom navigation to seven equal columns.
+- Incremented the service-worker cache version so deployed browsers can receive the updated homepage.
+
+
+BRAND LOGOS
+The supplied official logo artwork is included without visual edits in assets/company-logos/.
+Files are renamed with clear, consistent brand filenames:
+- phenix-groups-of-companies.jpg
+- stp-editing-studio.jpg
+- phenix-xnocore.jpg
+- phenix-astrocore.jpg
+- phenix-xno-labs.jpg
+- phenix-gravix.jpg
+- phenix-dreamforge.jpg
+- phenix-l-os.jpg
+- phenix-airlines.jpg
+- phenix-vivenza.jpg
+- phenix-verse.jpg
