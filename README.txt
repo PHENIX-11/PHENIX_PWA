@@ -35,3 +35,4 @@ Files are renamed with clear, consistent brand filenames:
 - phenix-airlines.jpg
 - phenix-vivenza.jpg
 - phenix-verse.jpg
+\n\nEMPLOYEE PORTAL INTEGRATION UPDATE\n- Replaced the previous external Employee navigation URL with the supplied employee portal.\n- Added employee-portal.html to the repository root; the original portal HTML is included as supplied.\n- Employee navigation now opens the integrated local portal in a new tab.\n- Service worker cache version incremented to v5 and employee-portal.html is precached.\n- Navigation caching now stores/serves the requested page URL so the employee portal is not mistakenly replaced by the homepage.\n

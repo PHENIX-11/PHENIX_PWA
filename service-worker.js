@@ -1,11 +1,12 @@
 const CACHE_PREFIX = "phenix-pwa-";
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const BASE = new URL(self.registration.scope);
 const INDEX_URL = new URL("index.html", BASE).href;
 const SHELL = [
   new URL("./", BASE).href,
   INDEX_URL,
+  new URL("employee-portal.html", BASE).href,
   new URL("manifest.json", BASE).href,
   new URL("assets/phenix-favicon.png", BASE).href,
   new URL("assets/phenix-pwa-192.png", BASE).href,
@@ -65,14 +66,17 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = (await cache.match(request)) || (await cache.match(INDEX_URL)) || (await cache.match(new URL("./", BASE).href));
+      const requestURL = new URL(request.url);
+      const isAppRoot = requestURL.pathname === BASE.pathname || requestURL.pathname.endsWith("/index.html");
+      const cacheKey = isAppRoot ? INDEX_URL : request.url;
+      const cached = await cache.match(cacheKey);
       const refresh = (async () => {
         try {
           const preload = event.preloadResponse ? await event.preloadResponse : undefined;
           const response = preload || await fetch(request);
           if (response && response.ok && response.type !== "opaque") {
-            await cache.put(INDEX_URL, response.clone());
-            await cache.put(new URL("./", BASE).href, response.clone());
+            await cache.put(cacheKey, response.clone());
+            if (isAppRoot) await cache.put(new URL("./", BASE).href, response.clone());
           }
         } catch (error) {}
       })();
@@ -80,14 +84,12 @@ self.addEventListener("fetch", event => {
         event.waitUntil(refresh);
         return cached;
       }
-      const preload = event.preloadResponse ? await event.preloadResponse.catch(() => undefined) : undefined;
       try {
+        const preload = event.preloadResponse ? await event.preloadResponse.catch(() => undefined) : undefined;
         const response = preload || await fetch(request);
         if (response && response.ok && response.type !== "opaque") {
-          event.waitUntil(Promise.all([
-            cache.put(INDEX_URL, response.clone()),
-            cache.put(new URL("./", BASE).href, response.clone())
-          ]).catch(() => {}));
+          await cache.put(cacheKey, response.clone());
+          if (isAppRoot) await cache.put(new URL("./", BASE).href, response.clone());
         }
         return response;
       } catch (error) {
