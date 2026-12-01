@@ -288,6 +288,69 @@ body{background-color:#030304;background-image:linear-gradient(rgba(255,25,55,.0
 @media(max-width:620px){.founder-hero-card{width:min(100%,420px);max-height:245px}.founder-authority{width:min(100%,420px)}}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.founder-hero-card,.phenix-splash::before,.splash-lightning,.splash-mark,.splash-rule i{animation:none!important}}
 </style>
+
+<style id="phenix-shared-site-header">
+/* Shared PHENIX corporate header for the separately opened Employee Portal */
+.topbar.portal-topbar{
+  display:block;height:auto;min-height:0;padding:0 clamp(14px,4vw,54px);
+  position:sticky;top:0;z-index:80;overflow:visible;
+  background:rgba(5,6,9,.94);border-bottom:1px solid rgba(255,48,78,.34);
+  box-shadow:0 12px 36px rgba(0,0,0,.35);backdrop-filter:blur(22px) saturate(145%);
+}
+.portal-header-main{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.portal-header-left{display:flex;align-items:center;gap:clamp(12px,2vw,26px);min-width:0}
+.portal-back{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;text-decoration:none;
+  padding:8px 12px;border:1px solid rgba(255,70,94,.42);border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,35,70,.14),rgba(255,255,255,.025));
+  transition:background .2s,border-color .2s,transform .2s;color:#fff}
+.portal-back:hover{background:rgba(255,35,70,.2);border-color:#ff526b;transform:translateY(-1px)}
+.portal-back-arrow{font-size:22px;line-height:1;color:#ff526b}
+.portal-back-copy{display:flex;flex-direction:column;gap:2px}
+.portal-back-copy small{font:8px var(--mono);letter-spacing:.13em;color:#b79aa1}
+.portal-back-copy strong{font:800 11px var(--mono);letter-spacing:.1em;color:#fff}
+.portal-topbar .brand{gap:10px;white-space:nowrap}
+.portal-topbar .brand img{width:39px;height:39px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,45,75,.22))}
+.portal-topbar .brand strong{font-size:20px}
+.portal-topbar .brand small{font-size:8px}
+.portal-topbar .top-actions{flex:0 0 auto;gap:14px}
+.portal-nav{display:flex;align-items:center;gap:6px;min-height:45px;padding:0 0 9px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap}
+.portal-nav::-webkit-scrollbar{display:none}
+.portal-nav a,.portal-nav-current{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:8px 12px;
+  border:1px solid transparent;border-radius:10px;text-decoration:none;
+  font:700 9px var(--mono);letter-spacing:.065em;color:#d6cbd0;transition:.18s ease}
+.portal-nav a:hover{color:#fff;background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.1)}
+.portal-nav-current{color:#fff;background:rgba(255,30,65,.15);border-color:rgba(255,50,80,.45)}
+@media(max-width:900px){
+  .topbar.portal-topbar{padding:0 16px}
+  .portal-header-main{min-height:66px;gap:12px}
+  .portal-nav{justify-content:flex-start}
+  .portal-nav a,.portal-nav-current{padding:8px 10px;font-size:8px}
+}
+@media(max-width:620px){
+  .topbar.portal-topbar{height:auto;min-height:0;padding:7px 12px 0}
+  .portal-header-main{min-height:58px;gap:8px}
+  .portal-header-left{gap:9px}
+  .portal-back{gap:6px;padding:7px 8px;border-radius:10px}
+  .portal-back-arrow{font-size:19px}
+  .portal-back-copy small{font-size:7px}
+  .portal-back-copy strong{font-size:9px}
+  .portal-topbar .brand{gap:6px}
+  .portal-topbar .brand img{width:31px;height:31px}
+  .portal-topbar .brand strong{font-size:16px}
+  .portal-topbar .brand small{font-size:6px}
+  .portal-topbar .system-state{display:none}
+  .portal-topbar .top-actions{gap:0}
+  .portal-topbar .top-actions .btn{padding:9px 10px;font-size:8px;border-radius:9px;white-space:nowrap}
+  .portal-nav{min-height:39px;padding:0 0 7px;gap:5px}
+  .portal-nav a,.portal-nav-current{min-height:29px;padding:7px 9px;font-size:7px;border-radius:8px}
+}
+@media(max-width:380px){
+  .portal-topbar .brand small{display:none}
+  .portal-header-left{gap:7px}
+  .portal-back{padding:7px}
+  .portal-topbar .top-actions .btn{padding:8px 7px;font-size:7px}
+}
+</style>
 </head>
 <body>
 <div id="phenixSplash" class="phenix-splash" aria-label="PHENIX system boot sequence">
@@ -296,9 +359,31 @@ body{background-color:#030304;background-image:linear-gradient(rgba(255,25,55,.0
 </div>
 
 <div class="noise"></div><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="glow glow-c"></div>
-<header class="topbar">
-<a class="brand" href="#"><img alt="PHENIX mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJ3IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmNGZjOCIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjNThmNWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZlNDVlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxwYXRoIGQ9Ik02NCA1IDExNyAzNSAxMTEgOTEgNjQgMTIzIDE3IDkxIDExIDM1WiIgZmlsbD0iIzBiMGIxOSIgc3Ryb2tlPSJ1cmwoI3cpIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTY0IDIwIDc2IDQ2IDEwMCAzOCA4NyA2MCAxMDMgNzcgNzYgNzUgNjQgMTAzIDUyIDc1IDI1IDc3IDQxIDYwIDI4IDM4IDUyIDQ2WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3cpIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTY0IDMyIDY0IDg5TTQ2IDU3IDY0IDcwIDgyIDU3IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxjaXJjbGUgY3g9IjY0IiBjeT0iNjMiIHI9IjciIGZpbGw9IiNmZmYiLz4KPC9zdmc+"/><span><strong>PHENIX<span style="color:var(--pink)"> //</span></strong><small>GROUP'S OF COMPANIES</small></span></a>
-<div class="top-actions"><span class="system-state">PEOPLE SYSTEM / ONLINE</span><button class="btn btn-outline" id="manageBtn" type="button">ADMIN ACCESS ↗</button></div>
+<header class="topbar portal-topbar">
+  <div class="portal-header-main">
+    <div class="portal-header-left">
+      <a class="portal-back" href="./index.html#home" aria-label="Back to PHENIX main website">
+        <span class="portal-back-arrow" aria-hidden="true">←</span>
+        <span class="portal-back-copy"><small>BACK TO</small><strong>PHENIX</strong></span>
+      </a>
+      <a class="brand" href="./index.html#home" aria-label="PHENIX main website">
+        <img alt="PHENIX official logo" src="assets/phenix-official-logo.webp"/>
+        <span><strong>PHENIX<span style="color:var(--pink)"> //</span></strong><small>GROUP'S OF COMPANIES</small></span>
+      </a>
+    </div>
+    <div class="top-actions"><span class="system-state">PEOPLE SYSTEM / ONLINE</span><button class="btn btn-outline" id="manageBtn" type="button">ADMIN ACCESS ↗</button></div>
+  </div>
+  <nav class="portal-nav" aria-label="PHENIX website navigation">
+    <a href="./index.html#home">GENESIS</a>
+    <a href="./index.html#family">THE FOUNDER</a>
+    <a href="./index.html#group">OUR UNIVERSE</a>
+    <a href="./index.html#apps">INNOVATION FORGE</a>
+    <a href="./index.html#projects">THE FRONTIER</a>
+    <a href="./index.html#website">MEDIA SPHERE</a>
+    <a href="./index.html#atlas">ATLAS</a>
+    <a href="./index.html#careers">CAREERS</a>
+    <span class="portal-nav-current" aria-current="page">EMPLOYEE PORTAL</span>
+  </nav>
 </header>
 <main>
 <section class="hero">

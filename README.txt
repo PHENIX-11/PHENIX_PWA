@@ -36,3 +36,12 @@ Files are renamed with clear, consistent brand filenames:
 - phenix-vivenza.jpg
 - phenix-verse.jpg
 \n\nEMPLOYEE PORTAL INTEGRATION UPDATE\n- Replaced the previous external Employee navigation URL with the supplied employee portal.\n- Added employee-portal.html to the repository root; the original portal HTML is included as supplied.\n- Employee navigation now opens the integrated local portal in a new tab.\n- Service worker cache version incremented to v5 and employee-portal.html is precached.\n- Navigation caching now stores/serves the requested page URL so the employee portal is not mistakenly replaced by the homepage.\n
+
+EMPLOYEE PORTAL SHARED HEADER UPDATE (2026-12-01)
+- Added a persistent PHENIX header bar to the separately opened Employee Portal.
+- Added a prominent Back to PHENIX button that returns to the main website home page.
+- Added direct navigation links to Genesis, The Founder, Our Universe, Innovation Forge, The Frontier, Media Sphere, Atlas and Careers.
+- Marked Employee Portal as the current destination in the navigation.
+- Used the existing official PHENIX logo asset from the website package.
+- Made the header and horizontal navigation responsive for desktop and mobile screens.
+- Updated the service-worker cache version to v6 so deployed browsers can receive the new portal header.
